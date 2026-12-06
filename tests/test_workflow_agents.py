@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import stat
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -129,6 +130,10 @@ def test_workflow_execution_full_pass() -> None:
     assert run.outputs["commit"] == "hash-abc"
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="POSIX permission bits are not enforced on Windows",
+)
 def test_safeguard_enforce_really_chmods(tmp_path: Path) -> None:
     f = tmp_path / "loose.txt"
     f.write_text("x")
@@ -139,5 +144,5 @@ def test_safeguard_enforce_really_chmods(tmp_path: Path) -> None:
     mode = stat.S_IMODE(f.stat().st_mode)
     assert mode & 0o002 == 0
     assert world_writable_count(tmp_path) == 0
-    # Second run is a no-op — no fictional changes.
+    # Second run is a no-op - no fictional changes.
     assert enforce_safeguards(tmp_path) == []

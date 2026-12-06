@@ -37,7 +37,7 @@ swapping an engine is a configuration change, not a data loss event.
 
 ## Try it
 
-**Fastest — the hosted demo:** a public demo of v0.3.0 runs at
+**Fastest - the hosted demo:** a public demo runs at
 [spine.aimlds.org](https://spine.aimlds.org). No install at all.
 
 **Self-host — from a clone** (the package is not on PyPI and the GitHub

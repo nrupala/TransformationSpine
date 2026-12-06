@@ -133,3 +133,6 @@ desktop.ini
 
 # ── Notebooks ─────────────────────────────────────────────────
 .ipynb_checkpoints/
+
+# Generated docs site (built by scripts/build-docs.py)
+docs-site/

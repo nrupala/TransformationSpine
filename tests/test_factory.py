@@ -10,6 +10,7 @@ real Providers.yaml / Routing.yaml and prove profiles now select.
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -76,7 +77,11 @@ def test_routing_selects_cloud_primary() -> None:
 
 
 def test_cli_provider_list_uses_profile() -> None:
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(Path.home())}
+    # Cross-platform: keep the host PATH so sys.executable can resolve packages
+    # on Windows, but strip provider API keys so the selection is deterministic.
+    env = os.environ.copy()
+    for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "HF_API_KEY"):
+        env.pop(key, None)
     out = subprocess.run(
         [sys.executable, "spine_cli.py", "provider", "list"],
         cwd=ROOT,
@@ -85,4 +90,5 @@ def test_cli_provider_list_uses_profile() -> None:
         env=env,
         timeout=30,
     )
+    assert out.returncode == 0, out.stderr
     assert "llama.cpp" in out.stdout

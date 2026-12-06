@@ -159,3 +159,33 @@ Apache-2.0 to AGPL-3.0-or-later with a commercial dual license
 (`LICENSE-COMMERCIAL.md`), by decision of the copyright holder.
 The G3 row above records the state at its check date (Apache-2.0);
 this note supersedes the license named there for current state.
+
+---
+
+## 2026-10-09 Sync + gap-closure (append-only)
+
+Synced local repo to `origin/main` (`9912bff`, v0.3.1) after remote force-update divergence; local divergent commits preserved as ref `backup/pre-sync-local-20261009`.
+
+### Re-verified evidence (clean run on synced tree)
+
+| Gate | Status | Evidence (observed) |
+|------|--------|---------------------|
+| G0 | PASS | `python -m pip install -e ".[dev]"` (deps resolve; dev extras include markdown/jinja2 for docs build) |
+| G1 | PASS | `python -m pytest tests -q` → **221 passed, 1 skipped, 1 warning**, exit 0 (Windows, Python 3.14.6; run 2026-10-09) |
+| G2 | PASS | `python -m ruff check src tests` → `All checks passed!`; `python -m mypy src` → `Success: no issues found in 24 source files` |
+| G5 | PASS | install + test + cli smoke documented in docs/install-instructions.md & quick-start-guide.md; verified commands above |
+| G8 | PASS (definition + prior green runs) | `.github/workflows/ci.yml` runs ruff/mypy/pytest(3.11,3.12)+coverage; docs build+verify steps added (this change) |
+| G9 | PASS | `python scripts/build-docs.py` → `docs OK: 13 pages -> .../docs-site`; `python scripts/verify-docs.py` → `docs verify OK: 13 pages present, required set satisfied` |
+
+### Gaps closed in this change
+
+- Added Rule 22 docs: `docs/user-guide.md`, `docs/quick-start-guide.md`, `docs/install-instructions.md`, `docs/configuration-instructions.md`, `docs/deployment-guide.md` (troubleshooting-faq already present).
+- Added Rule 27 docs pipeline: `scripts/build-docs.py`, `scripts/verify-docs.py`, CI build+verify steps, `docs-site/` git-ignored.
+- Fixed README version drift (removed stale "v0.3.0" demo label).
+- Replaced aspirational `Repo_structure.md` with actual repo layout.
+- Fixed 2 Windows-portability test defects (Unix-only PATH in CLI subprocess test; POSIX chmod test skipped on win32) — root cause: platform assumptions, not product regressions; Linux CI remains the authoritative POSIX safeguard proof.
+
+### Notes
+
+- Prior matrix rows showing "36 passed / 12 source files" remain as historical record; the 2026-10-08 correction rows and this entry supersede them with observed counts (221 passed / 24 source files).
+- Local Windows run skipped 1 POSIX-only chmod test; CI (ubuntu-latest) executes it.

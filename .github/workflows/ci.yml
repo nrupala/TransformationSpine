@@ -30,3 +30,7 @@ jobs:
         run: python -m mypy src
       - name: Test (pytest)
         run: python -m pytest tests -q --cov=src/spine --cov-fail-under=80
+      - name: Build docs (G9)
+        run: python scripts/build-docs.py
+      - name: Verify docs (G9)
+        run: python scripts/verify-docs.py

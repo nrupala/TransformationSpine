@@ -10,6 +10,16 @@ All notable changes to Transformation Spine are recorded here.
 
 ## [Unreleased]
 
+### Added
+- Rule 22 user docs: user-guide.md, quick-start-guide.md, install-instructions.md, configuration-instructions.md, deployment-guide.md.
+- Rule 27 / G9 docs pipeline: scripts/build-docs.py, scripts/verify-docs.py, CI docs build+verify steps; generated docs-site/ is git-ignored.
+
+### Fixed
+- README version drift (removed stale v0.3.0 demo label; aligns with v0.3.1 package).
+- Repo_structure.md replaced with actual repository layout (was aspirational).
+- Windows portability in tests: CLI provider-list subprocess test no longer hardcodes a Unix PATH; POSIX chmod-enforcement test is skipped on win32 (Linux CI remains authoritative).
+
+
 ## [0.3.1] - 2026-10-10
 
 ### Fixed
